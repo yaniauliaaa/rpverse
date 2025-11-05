@@ -1,0 +1,432 @@
+/* ======= Reset & Global ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: #fff;
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* ======= Header ======= */
+.topbar {
+  position: fixed;
+  width: 100%;
+  background: linear-gradient(90deg, #3a1c71, #d76d77, #ffaf7b);
+  padding: 10px 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  margin-right: 20px;
+  border-radius: 10px;
+}
+
+/* ======= Navigation ======= */
+.nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav a,
+.drop-btn {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.nav a:hover,
+.drop-btn:hover {
+  color: #ffd369;
+  transform: scale(1.1);
+}
+
+/* ======= Dropdown ======= */
+.dropdown {
+  position: relative;
+}
+
+.dropdown .menu {
+  display: none;
+  position: absolute;
+  background: linear-gradient(135deg, #41295a, #2f0743);
+  top: 35px;
+  left: 0;
+  padding: 10px 0;
+  border-radius: 8px;
+  min-width: 150px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dropdown .menu.show {
+  display: block;
+}
+
+.dropdown .menu a {
+  display: block;
+  padding: 10px 15px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown .menu a:hover {
+  background: rgba(255, 211, 105, 0.3);
+  color: #ffd369;
+}
+
+/* ======= Hero Section ======= */
+.hero {
+  height: 100vh;
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.5),
+      rgba(0, 0, 0, 0.7)
+    ),
+    url('https://i.pinimg.com/736x/9a/60/cd/9a60cd798925bb4a8beb77f85f4b06b4.jpg') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+.hero h2 {
+  font-family: "Sixtyfour", sans-serif;
+  font-size: 3rem;
+  text-shadow: 0 0 15px #ffaf7b;
+}
+
+.subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #ffd369;
+  margin-bottom: 20px;
+}
+
+.click-btn {
+  background: linear-gradient(90deg, #ffaf7b, #d76d77, #3a1c71);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: "Parkinsans", sans-serif;
+  font-weight: bold;
+  transition: 0.4s;
+  box-shadow: 0 0 10px rgba(255, 175, 123, 0.5);
+}
+
+.click-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 175, 123, 0.8);
+}
+
+/* ======= Streamer Section ======= */
+.streamers {
+  padding: 100px 50px;
+  background: linear-gradient(180deg, #3a1c71, #d76d77, #ffaf7b);
+  text-align: center;
+}
+
+.streamers h2 {
+  font-family: "Parkinsans", sans-serif;
+  font-size: 2.3rem;
+  margin-bottom: 40px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+.streamers h3 {
+  font-family: "Parkinsans", sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.streamer-list {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card-container {
+  perspective: 1000px;
+}
+
+.streamer-card {
+  width: 250px;
+  height: 350px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.streamer-card:hover {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.card-front {
+  background: linear-gradient(180deg, #2c3e50, #4ca1af);
+}
+
+.card-front img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+}
+
+.card-back {
+  background: linear-gradient(180deg, #ffaf7b, #d76d77);
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 768px) {
+  .streamer-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
+/* ====== Bagian Streamers & Karakter ====== */
+.streamers {
+  background: linear-gradient(180deg, #8e44ad, #e67e22);
+  text-align: center;
+  padding: 80px 20px;
+  color: #fff;
+  border-radius: 0 0 20px 20px;
+}
+
+/* Bagian judul utama Stream Queens */
+.streamers h2 {
+  font-family: "Parkinsans", sans-serif;
+  font-size: 2.3rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* Grid untuk foto streamer */
+.streamers-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.streamer-item {
+  background: #329fa1;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 280px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+
+.streamer-item:hover {
+  transform: translateY(-8px);
+}
+
+.streamer-item img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.streamer-item p {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ===== Bagian Karakter ===== */
+.characters-section {
+  background: linear-gradient(180deg, #6c3baa 0%, #a15491 50%, #f28b4b 100%);
+  text-align: center;
+  padding: 80px 50px;
+  color: #fff;
+  border-radius: 0 0 20px 20px;
+}
+
+.rp-character-title {
+  font-family: "Parkinsans", sans-serif;
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 50px;
+  text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Grid responsif */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 40px;
+  justify-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.character-item {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.character-item img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.character-item:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+.character-item p {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .characters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 30px;
+  }
+
+  .rp-character-title {
+    font-size: 1.6rem;
+  }
+}
+/* ======= ABOUT SECTION ======= */
+.about-section {
+  background: linear-gradient(180deg, #3a1c71, #d76d77, #ffaf7b);
+  color: #fff;
+  text-align: center;
+  padding: 100px 50px;
+}
+
+.about-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-subsection {
+  margin-bottom: 80px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-subsection:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.about-subsection h2,
+.about-subsection h3 {
+  font-family: "Parkinsans", sans-serif;
+  text-shadow: 0 0 10px rgba(245, 169, 4, 0.5);
+}
+
+.about-subsection p,
+.about-subsection ul {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.about-subsection ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-subsection ul li::before {
+  content: "🌟 ";
+  color: #ffc745;
+}
+
+.next-btn {
+  margin-top: 25px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #ffaf7b, #d76d77, #3a1c71);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.next-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 211, 105, 0.8);
+}
+
+
+
